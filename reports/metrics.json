@@ -1,0 +1,217 @@
+{
+  "selected_model": "Logistic Regression (Balanced)",
+  "optimal_threshold": 0.4,
+  "uncertainty_threshold": 0.32,
+  "split_sizes": {
+    "train": 1076,
+    "val": 215,
+    "test": 215,
+    "total": 1506
+  },
+  "eda": {
+    "total_records": 1506,
+    "avg_word_count": 45.43,
+    "median_word_count": 47,
+    "max_word_count": 96,
+    "multi_label_records": 46,
+    "category_counts": {
+      "Academic Support": 278,
+      "Financial Assistance": 263,
+      "Emotional Wellbeing and Counselling": 244,
+      "Accommodation and Housing": 230,
+      "Career and Placement Support": 240,
+      "Administrative and Campus Support": 297
+    }
+  },
+  "validation_comparison": [
+    {
+      "model_name": "Logistic Regression (Balanced)",
+      "is_baseline": false,
+      "cv_train_macro_f1": 0.9314,
+      "optimal_threshold": 0.4,
+      "val_macro_f1": 0.9078,
+      "val_micro_f1": 0.9041,
+      "val_weighted_f1": 0.9053,
+      "val_macro_precision": 0.8713,
+      "val_macro_recall": 0.9501,
+      "val_exact_match_accuracy": 0.8047,
+      "val_hamming_loss": 0.0349,
+      "val_top1_primary_accuracy": 0.9302,
+      "fit_seconds": 27.3,
+      "best_params": "{\"clf__estimator__C\": \"1.0\", \"features__word__max_features\": \"6000\", \"features__word__min_df\": \"2\", \"features__word__ngram_range\": \"(1, 2)\"}"
+    },
+    {
+      "model_name": "Linear SVM (Calibrated)",
+      "is_baseline": false,
+      "cv_train_macro_f1": 0.9217,
+      "optimal_threshold": 0.35,
+      "val_macro_f1": 0.9061,
+      "val_micro_f1": 0.9027,
+      "val_weighted_f1": 0.9021,
+      "val_macro_precision": 0.8975,
+      "val_macro_recall": 0.9154,
+      "val_exact_match_accuracy": 0.8279,
+      "val_hamming_loss": 0.0341,
+      "val_top1_primary_accuracy": 0.9395,
+      "fit_seconds": 32.39,
+      "best_params": "{\"clf__estimator__estimator__C\": \"0.25\", \"features__word__max_features\": \"10000\", \"features__word__min_df\": \"1\", \"features__word__ngram_range\": \"(1, 2)\"}"
+    },
+    {
+      "model_name": "Random Forest (Balanced)",
+      "is_baseline": false,
+      "cv_train_macro_f1": 0.912,
+      "optimal_threshold": 0.45,
+      "val_macro_f1": 0.8842,
+      "val_micro_f1": 0.8795,
+      "val_weighted_f1": 0.8781,
+      "val_macro_precision": 0.8822,
+      "val_macro_recall": 0.8879,
+      "val_exact_match_accuracy": 0.8093,
+      "val_hamming_loss": 0.0419,
+      "val_top1_primary_accuracy": 0.9302,
+      "fit_seconds": 23.03,
+      "best_params": "{\"clf__estimator__max_depth\": \"None\", \"clf__estimator__n_estimators\": \"250\", \"features__word__min_df\": \"2\", \"features__word__ngram_range\": \"(1, 2)\"}"
+    },
+    {
+      "model_name": "Multinomial Naive Bayes",
+      "is_baseline": false,
+      "cv_train_macro_f1": 0.9111,
+      "optimal_threshold": 0.6,
+      "val_macro_f1": 0.8837,
+      "val_micro_f1": 0.8818,
+      "val_weighted_f1": 0.8777,
+      "val_macro_precision": 0.8973,
+      "val_macro_recall": 0.8764,
+      "val_exact_match_accuracy": 0.8233,
+      "val_hamming_loss": 0.0403,
+      "val_top1_primary_accuracy": 0.8884,
+      "fit_seconds": 12.83,
+      "best_params": "{\"clf__estimator__alpha\": \"0.2\", \"features__word__min_df\": \"2\", \"features__word__ngram_range\": \"(1, 2)\", \"features__word__sublinear_tf\": \"True\"}"
+    },
+    {
+      "model_name": "Baseline (Dummy Stratified)",
+      "is_baseline": true,
+      "cv_train_macro_f1": 0.1668,
+      "optimal_threshold": 0.35,
+      "val_macro_f1": 0.1707,
+      "val_micro_f1": 0.1713,
+      "val_weighted_f1": 0.1715,
+      "val_macro_precision": 0.1775,
+      "val_macro_recall": 0.1646,
+      "val_exact_match_accuracy": 0.0047,
+      "val_hamming_loss": 0.2775,
+      "val_top1_primary_accuracy": 0.186,
+      "fit_seconds": 6.69,
+      "best_params": "{\"features__word__ngram_range\": \"(1, 1)\"}"
+    }
+  ],
+  "test_metrics": {
+    "accuracy_top1_primary": 0.9395,
+    "exact_match_accuracy": 0.7953,
+    "macro_precision": 0.8627,
+    "macro_recall": 0.9461,
+    "macro_f1": 0.9017,
+    "weighted_f1": 0.8974,
+    "micro_f1": 0.8964,
+    "hamming_loss": 0.038
+  },
+  "per_label_test_metrics": {
+    "Academic Support": {
+      "precision": 0.8261,
+      "recall": 0.95,
+      "f1": 0.8837,
+      "support": 40
+    },
+    "Financial Assistance": {
+      "precision": 0.7778,
+      "recall": 0.8974,
+      "f1": 0.8333,
+      "support": 39
+    },
+    "Emotional Wellbeing and Counselling": {
+      "precision": 0.9444,
+      "recall": 1.0,
+      "f1": 0.9714,
+      "support": 34
+    },
+    "Accommodation and Housing": {
+      "precision": 0.9697,
+      "recall": 0.9697,
+      "f1": 0.9697,
+      "support": 33
+    },
+    "Career and Placement Support": {
+      "precision": 0.825,
+      "recall": 0.9706,
+      "f1": 0.8919,
+      "support": 34
+    },
+    "Administrative and Campus Support": {
+      "precision": 0.8333,
+      "recall": 0.8889,
+      "f1": 0.8602,
+      "support": 45
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Academic Support",
+      "Financial Assistance",
+      "Emotional Wellbeing and Counselling",
+      "Accommodation and Housing",
+      "Career and Placement Support",
+      "Administrative and Campus Support"
+    ],
+    "matrix": [
+      [
+        36,
+        0,
+        1,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        32,
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        33,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        31,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        34,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        36
+      ]
+    ]
+  },
+  "test_error_count": 44
+}

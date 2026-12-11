@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: "Inter", "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #F7F9F7;
+    color: #122B3E;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}

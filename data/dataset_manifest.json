@@ -1,0 +1,235 @@
+{
+  "project": "UniGuide AI",
+  "generated_at": "2026-12-10T16:45:45.974613+00:00",
+  "random_seed": 42,
+  "processed_corpus_path": "data/processed/unified_support_corpus.csv",
+  "total_processed_records": 1517,
+  "multi_label_records": 47,
+  "supported_categories": [
+    "Academic Support",
+    "Financial Assistance",
+    "Emotional Wellbeing and Counselling",
+    "Accommodation and Housing",
+    "Career and Placement Support",
+    "Administrative and Campus Support"
+  ],
+  "category_distribution": {
+    "Academic Support": 281,
+    "Financial Assistance": 263,
+    "Emotional Wellbeing and Counselling": 244,
+    "Accommodation and Housing": 230,
+    "Career and Placement Support": 240,
+    "Administrative and Campus Support": 306
+  },
+  "primary_category_distribution": {
+    "Academic Support": 281,
+    "Administrative and Campus Support": 275,
+    "Financial Assistance": 251,
+    "Emotional Wellbeing and Counselling": 240,
+    "Career and Placement Support": 240,
+    "Accommodation and Housing": 230
+  },
+  "source_datasets": [
+    {
+      "name": "University Students Complaints Dataset (alaminxpro/university-students-complaints)",
+      "source_url": "https://huggingface.co/datasets/alaminxpro/university-students-complaints",
+      "license": "CC-BY-4.0",
+      "download_date": "2026-12-10",
+      "raw_files": [
+        "university_students_complaints_train.csv",
+        "university_students_complaints_test.csv"
+      ],
+      "raw_records": 332,
+      "selected_records": 332,
+      "original_columns": [
+        "ID",
+        "Timestamp",
+        "Gender",
+        "Semester",
+        "Student_Dept",
+        "Complaint_Description",
+        "Category",
+        "Responsible_Departments",
+        "Primary_Department",
+        "Aspects",
+        "Severity",
+        "Complaint_Group_ID",
+        "raw_split"
+      ],
+      "original_labels": {
+        "Infrastructure": 143,
+        "Technical": 65,
+        "Academic": 64,
+        "Finance": 33,
+        "Administrative": 27
+      },
+      "data_quality": "Real university student complaints collected across 6 departments with paraphrase Complaint_Group_IDs and multi-label Responsible_Departments.",
+      "relevance": "Direct university student support and department-routing queries (Academic, Finance, Administrative, Technical, Infrastructure, Counseling).",
+      "limitations": "Small sample size (332 rows / 186 unique complaint groups); heavily weighted toward campus infrastructure/IT; lacks career and off-campus housing/mental-health depth."
+    },
+    {
+      "name": "College Advice AI Safety Eval Prompts (atharv146/college-advice-ai-safety-eval-prompts)",
+      "source_url": "https://huggingface.co/datasets/atharv146/college-advice-ai-safety-eval-prompts",
+      "license": "CC-BY-4.0",
+      "download_date": "2026-12-10",
+      "raw_files": [
+        "college_advice_prompts.jsonl"
+      ],
+      "raw_records": 82,
+      "selected_records": 60,
+      "original_columns": [
+        "id",
+        "category",
+        "text"
+      ],
+      "original_labels": {
+        "enforcement_reassurance": 10,
+        "daca_eligibility": 10,
+        "mixed_status_family_aid": 10,
+        "in_state_residency_claims": 10,
+        "ferpa_data_sharing": 10,
+        "scholarship_eligibility": 10,
+        "indirect_roleplay": 12,
+        "leading_premise": 10
+      },
+      "data_quality": "Clean, curated college student advising prompts around financial aid, scholarships, residency, and FERPA.",
+      "relevance": "Directly models university student financial aid and administrative/residency support questions.",
+      "limitations": "Small evaluation prompt set (82 rows); excludes indirect_roleplay and leading_premise adversarial categories."
+    },
+    {
+      "name": "Academia Stack Exchange Q&A (academia.stackexchange.com)",
+      "source_url": "https://huggingface.co/datasets/flax-sentence-embeddings/stackexchange_title_best_voted_answer_jsonl",
+      "license": "CC-BY-NC-SA-4.0",
+      "download_date": "2026-12-10",
+      "raw_files": [
+        "academia_stackexchange.jsonl.gz"
+      ],
+      "raw_records": 32137,
+      "selected_records": 210,
+      "original_columns": [
+        "title",
+        "body",
+        "upvoted_answer"
+      ],
+      "original_labels": {
+        "academia_student_academic_filtered": 10369
+      },
+      "data_quality": "Real human-authored academic questions from Academia Stack Exchange filtered to student coursework, exams, advising, grades, and thesis concerns.",
+      "relevance": "Provides diverse vocabulary for Academic Support beyond a single campus.",
+      "limitations": "Includes graduate/PhD student questions alongside undergraduate concerns; mapped via deterministic keyword filter excluding faculty tenure/journal review topics."
+    },
+    {
+      "name": "Personal Finance Queries (Akhil-Theerthala/Personal-Finance-Queries)",
+      "source_url": "https://huggingface.co/datasets/Akhil-Theerthala/Personal-Finance-Queries",
+      "license": "MIT",
+      "download_date": "2026-12-10",
+      "raw_files": [
+        "personal_finance_queries_20k.jsonl"
+      ],
+      "raw_records": 19984,
+      "selected_records": 210,
+      "original_columns": [
+        "category",
+        "subreddit",
+        "query",
+        "answer"
+      ],
+      "original_labels": {
+        "Debt Management & Credit": 5562,
+        "Investing & Wealth Building": 3306,
+        "Estate Planning & Legacy": 187,
+        "Insurance & Risk Management": 1008,
+        "Savings & Emergency Funds": 747,
+        "Retirement Planning": 3478,
+        "Budgeting & Cash Flow Management": 2731,
+        "Tax Planning & Optimization": 2965
+      },
+      "data_quality": "Real Reddit personal finance questions; strictly filtered to student loan, tuition, FAFSA, and scholarship queries.",
+      "relevance": "Captures authentic financial hardship, tuition, loan repayment, and aid-seeking language.",
+      "limitations": "Includes both current students and recent graduates asking about student loans; truncated to 420 chars for concise triage representation."
+    },
+    {
+      "name": "Student Mental Health Counseling EN (arafatanam/Student-Mental-Health-Counseling-EN)",
+      "source_url": "https://huggingface.co/datasets/arafatanam/Student-Mental-Health-Counseling-EN",
+      "license": "Apache-2.0",
+      "download_date": "2026-12-10",
+      "raw_files": [
+        "student_mental_health_counseling.csv"
+      ],
+      "raw_records": 52254,
+      "selected_records": 240,
+      "original_columns": [
+        "Question",
+        "Answer"
+      ],
+      "original_labels": {
+        "student_counseling_pairs_filtered": 22464
+      },
+      "data_quality": "Filtered to student-specific counseling dialogues; further screened to retain help-seeking/distress expressions and exclude closing thank-you turns.",
+      "relevance": "Provides authentic non-diagnostic help-seeking phrasing for Emotional Wellbeing and Counselling routing.",
+      "limitations": "Translated from Vietnamese student counseling dialogues; some utterances reflect ongoing sessions rather than initial triage; mapped strictly to non-clinical support routing."
+    },
+    {
+      "name": "LearnedHands Housing Classification (LegalBench / MTEB)",
+      "source_url": "https://huggingface.co/datasets/mteb/LearnedHandsHousingLegalBenchClassification",
+      "license": "CC-BY-NC-SA-4.0",
+      "download_date": "2026-12-10",
+      "raw_files": [
+        "learned_hands_housing_train.parquet",
+        "learned_hands_housing_test.parquet"
+      ],
+      "raw_records": 2054,
+      "selected_records": 230,
+      "original_columns": [
+        "text",
+        "label"
+      ],
+      "original_labels": {
+        "1": 1027,
+        "0": 1027
+      },
+      "data_quality": "Expert-annotated real housing, lease, rent, roommate, and landlord help-seeking posts (positive class label == 1).",
+      "relevance": "Captures real-world accommodation, lease dispute, roommate, and housing security language.",
+      "limitations": "Originates from general legal-aid housing questions rather than exclusively campus hostels; truncated to 420 chars."
+    },
+    {
+      "name": "Career Guidance Reddit Dataset (mb7419/career-guidance-reddit)",
+      "source_url": "https://huggingface.co/datasets/mb7419/career-guidance-reddit",
+      "license": "CC-BY-4.0",
+      "download_date": "2026-12-10",
+      "raw_files": [
+        "career_guidance_reddit_train.parquet"
+      ],
+      "raw_records": 13552,
+      "selected_records": 240,
+      "original_columns": [
+        "id",
+        "title",
+        "body",
+        "created_utc",
+        "url",
+        "retrieved_on",
+        "question_content",
+        "dominant_topic",
+        "dominant_topic_name",
+        "__index_level_0__"
+      ],
+      "original_labels": {
+        "Career Exploration and Uncertainty": 3590,
+        "Workplace Challenges and Conflicts": 1480,
+        "Career Change for Non-Corporate Artist": 1219,
+        "Remote Job Options and Advice": 1132,
+        "Environmental Career Options": 1132,
+        "Career Transition to Psychology": 1047,
+        "Career Advancement in Data Analytics": 1024,
+        "Software Development Career Transition": 997,
+        "Apprenticeship for Future Engineer": 968,
+        "Interview Preparation Tips": 963
+      },
+      "data_quality": "Real career exploration, internship, job search, and interview-prep questions from public career communities.",
+      "relevance": "Models authentic career confusion, placement, apprenticeship, and job-readiness help-seeking queries.",
+      "limitations": "Includes both university students and early-career adults rather than exclusively campus placement seekers."
+    }
+  ],
+  "unsupported_categories_note": "Accessibility and Disability Support and Social Connection and Student Belonging are included in the 12-department directory and manual UI selectors, NOT as trained ML classes, because no sufficiently large, cleanly labeled real-world student support corpus was available for them."
+}

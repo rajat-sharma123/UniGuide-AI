@@ -1,0 +1,30 @@
+{
+  "selected_model": "Logistic Regression (Balanced)",
+  "selection_criterion": "Validation Macro F1-score with per-class reliability and linear feature explainability",
+  "classes": [
+    "Academic Support",
+    "Financial Assistance",
+    "Emotional Wellbeing and Counselling",
+    "Accommodation and Housing",
+    "Career and Placement Support",
+    "Administrative and Campus Support"
+  ],
+  "optimal_threshold": 0.4,
+  "uncertainty_threshold": 0.32,
+  "best_hyperparameters": {
+    "clf__estimator__C": 1.0,
+    "features__word__max_features": 6000,
+    "features__word__min_df": 2,
+    "features__word__ngram_range": [
+      1,
+      2
+    ]
+  },
+  "tfidf_vocabulary_size": 15596,
+  "train_records": 1076,
+  "val_records": 215,
+  "validation_macro_f1": 0.9078,
+  "random_seed": 42,
+  "trained_at": "2026-12-10T16:50:32.454212+00:00",
+  "is_calibrated": true
+}
