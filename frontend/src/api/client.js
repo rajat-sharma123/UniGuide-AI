@@ -1,4 +1,7 @@
-const API_BASE = (import.meta.env.VITE_API_URL ?? "").trim().replace(/\/+$/, "");
+const API_BASE =
+  import.meta.env.MODE === "vercel"
+    ? ""
+    : (import.meta.env.VITE_API_URL ?? "").trim().replace(/\/+$/, "");
 
 export function backendUrl(path) {
   return path?.startsWith("/") ? `${API_BASE}${path}` : path;
