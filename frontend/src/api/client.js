@@ -1,8 +1,12 @@
-const API_BASE = "";
+const API_BASE = (import.meta.env.VITE_API_URL ?? "").trim().replace(/\/+$/, "");
+
+export function backendUrl(path) {
+  return path?.startsWith("/") ? `${API_BASE}${path}` : path;
+}
 
 async function request(path, options = {}) {
   const { headers: requestHeaders, ...requestOptions } = options;
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(backendUrl(path), {
     ...requestOptions,
     headers: {
       "Content-Type": "application/json",

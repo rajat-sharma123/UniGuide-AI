@@ -10,7 +10,7 @@ import {
   Legend,
 } from "recharts";
 import { Cpu, Database, FileText, Loader2, ShieldAlert, AlertTriangle } from "lucide-react";
-import { api } from "../api/client";
+import { api, backendUrl } from "../api/client";
 
 export function TechnicalDemoPage() {
   const [info, setInfo] = useState(null);
@@ -175,7 +175,7 @@ export function TechnicalDemoPage() {
         <div className="rounded-3xl bg-white border border-[#122B3E]/10 p-6 shadow-card space-y-3">
           <h3 className="text-base font-bold text-[#122B3E]">Held-Out Test Confusion Matrix</h3>
           <img
-            src={info.report_assets?.confusion_matrix}
+            src={backendUrl(info.report_assets?.confusion_matrix)}
             alt="Held-out test confusion matrix"
             className="w-full rounded-xl border border-[#122B3E]/10"
           />
@@ -183,7 +183,7 @@ export function TechnicalDemoPage() {
         <div className="rounded-3xl bg-white border border-[#122B3E]/10 p-6 shadow-card space-y-3">
           <h3 className="text-base font-bold text-[#122B3E]">Corpus Category Distribution</h3>
           <img
-            src={info.report_assets?.class_distribution}
+            src={backendUrl(info.report_assets?.class_distribution)}
             alt="Corpus category distribution"
             className="w-full rounded-xl border border-[#122B3E]/10"
           />
