@@ -1,10 +1,16 @@
-const API_BASE =
-  import.meta.env.MODE === "vercel"
-    ? ""
-    : (import.meta.env.VITE_API_URL ?? "").trim().replace(/\/+$/, "");
+const API_BASE = (import.meta.env.VITE_API_URL ?? "").trim().replace(/\/+$/, "");
 
 export function backendUrl(path) {
   return path?.startsWith("/") ? `${API_BASE}${path}` : path;
+}
+
+function formatErrorDetail(detail, status) {
+  if (!detail) return `Request failed (${status})`;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    return detail.map((item) => item?.msg || JSON.stringify(item)).join("; ");
+  }
+  return String(detail);
 }
 
 async function request(path, options = {}) {
@@ -18,7 +24,7 @@ async function request(path, options = {}) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const msg = data?.detail || `Request failed (${res.status})`;
+    const msg = formatErrorDetail(data?.detail, res.status);
     const err = new Error(msg);
     err.status = res.status;
     throw err;
